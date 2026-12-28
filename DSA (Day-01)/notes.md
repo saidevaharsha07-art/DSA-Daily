@@ -1,84 +1,73 @@
-# Java DSA – Morning 5:00 AM Practice
+# Day 1 – Morning Java DSA: Number Maths & Basics
 
-## Basic Mathematics, Number Theory, Recursion & Patterns
-
-**Learning Track:** Java DSA  
-**Practice Sources:** Striver A2Z, LeetCode, GeeksforGeeks  
-**Session:** Morning – 5:00 AM  
+**Date:** December 25  
+**Study Time:** 5:00 AM  
+**Topic:** Number Maths, Basic Mathematics & Patterns  
+**Language:** Java  
 **Total Problems:** 15  
-**Language:** Java
+**Goal:** Build strong programming fundamentals, understand number properties, and learn basic mathematical algorithms.
 
 ---
 
-# Table of Contents
+## Table of Contents
 
-1. Count Digits
-2. Reverse Integer
-3. Palindrome Number
-4. LCM and GCD
-5. Armstrong Numbers
-6. Sum of All Divisors 1 to N
-7. Check Prime Number
-8. Sieve of Eratosthenes
-9. Power of Two
-10. Pow(x, n)
-11. Factorial Trailing Zeroes
-12. Fibonacci Number
-13. Sum of First N Terms
-14. Fizz Buzz
-15. Star Pattern Loops – Solid Square
-16. Important Concepts and Formulas
-17. Practice Checklist
-18. Learning Resources
+1. [Count Digits](#1-count-digits)
+2. [Reverse Integer](#2-reverse-integer)
+3. [Palindrome Number](#3-palindrome-number)
+4. [LCM and GCD](#4-lcm-and-gcd)
+5. [Armstrong Numbers](#5-armstrong-numbers)
+6. [Sum of All Divisors 1 to N](#6-sum-of-all-divisors-1-to-n)
+7. [Check Prime Number](#7-check-prime-number)
+8. [Sieve of Eratosthenes](#8-sieve-of-eratosthenes)
+9. [Power of Two](#9-power-of-two)
+10. [Pow(x, n)](#10-powx-n)
+11. [Factorial Trailing Zeroes](#11-factorial-trailing-zeroes)
+12. [Fibonacci Number](#12-fibonacci-number)
+13. [Sum of First N Terms](#13-sum-of-first-n-terms)
+14. [Fizz Buzz](#14-fizz-buzz)
+15. [Star Pattern Loops – Solid Square](#15-star-pattern-loops--solid-square)
+16. [Important Concepts and Formulas](#16-important-concepts-and-formulas)
+17. [Day 1 Completion Checklist](#17-day-1-completion-checklist)
+18. [Learning Resources](#18-learning-resources)
 
 ---
 
 # 1. Count Digits
 
-**Platform:** GeeksforGeeks  
-**Topic:** Basic Mathematics  
-**Difficulty:** Easy
+**Problem:** [GeeksforGeeks – Count Total Digits in a Number](https://www.geeksforgeeks.org/problems/count-total-digits-in-a-number/1)
 
-**Problem:** Given an integer, count the total number of digits present in it.
+### 1.1 Problem Understanding
 
-**Problem Link:** https://www.geeksforgeeks.org/problems/count-total-digits-in-a-number/1
+Given a positive integer `N`, count the number of digits present in it.
 
-### Example
-
-Input:
+**Example:**
 
 ```text
-n = 12345
+Input: N = 12345
+Output: 5
 ```
 
-Output:
+Explanation: The number contains five digits: 1, 2, 3, 4, and 5.
 
-```text
-5
-```
+### 1.2 Logic
 
-Explanation:
+We can count digits by repeatedly dividing the number by 10.
 
-The number 12345 contains five digits.
+1. Initialize a counter to zero.
+2. Divide the number by 10.
+3. Increase the counter.
+4. Repeat until the number becomes zero.
+5. Return the counter.
 
-### Logic / Steps
-
-1. Take the input number.
-2. If the number is zero, return 1.
-3. Divide the number by 10 repeatedly.
-4. Increase the digit counter after every division.
-5. Stop when the number becomes zero.
-
-### Java Solution
+### 1.3 Java Solution
 
 ```java
 class Solution {
-    static int countDigits(int n) {
+    public int countDigits(int n) {
         if (n == 0) {
             return 1;
         }
 
-        n = Math.abs(n);
         int count = 0;
 
         while (n > 0) {
@@ -91,187 +80,147 @@ class Solution {
 }
 ```
 
-### Dry Run
+### 1.4 Dry Run
 
-For n = 12345:
+```text
+N = 12345
 
-| Iteration |    n | Count |
-| --------- | ---: | ----: |
-| 1         | 1234 |     1 |
-| 2         |  123 |     2 |
-| 3         |   12 |     3 |
-| 4         |    1 |     4 |
-| 5         |    0 |     5 |
+12345 / 10 = 1234  -> count = 1
+1234  / 10 = 123   -> count = 2
+123   / 10 = 12    -> count = 3
+12    / 10 = 1     -> count = 4
+1     / 10 = 0     -> count = 5
 
 Output = 5
-
-### Complexity
-
-- Time: O(log₁₀ N)
-- Space: O(1)
-
-### Important Concept
-
-Integer division by 10 removes the last digit.
-
-```java
-12345 / 10 = 1234
 ```
+
+### 1.5 Complexity
+
+- Time: `O(log10 N)` – one iteration per digit.
+- Space: `O(1)`.
+
+**Important Concepts:** While loop, integer division, digit extraction.
 
 ---
 
 # 2. Reverse Integer
 
-**Platform:** LeetCode  
-**Topic:** Mathematics, Integer Overflow  
-**Difficulty:** Medium
+**Problem:** [LeetCode 7 – Reverse Integer](https://leetcode.com/problems/reverse-integer/)
 
-**Problem:** Reverse the digits of a signed 32-bit integer. If the reversed result goes outside the signed 32-bit integer range, return 0.
+### 2.1 Problem Understanding
 
-**Problem Link:** https://leetcode.com/problems/reverse-integer/
+Given a signed 32-bit integer, reverse its digits.
 
-### Example
+If the reversed number goes outside the signed 32-bit integer range, return zero.
 
-Input:
+**Example:**
 
 ```text
-x = 123
+Input: 123
+Output: 321
+
+Input: -123
+Output: -321
+
+Input: 120
+Output: 21
 ```
 
-Output:
+### 2.2 Logic
 
-```text
-321
-```
-
-Another example:
-
-Input:
-
-```text
-x = -456
-```
-
-Output:
-
-```text
--654
-```
-
-### Logic / Steps
+To reverse a number:
 
 1. Extract the last digit using `% 10`.
-2. Add the extracted digit to the reversed number.
+2. Add the digit to the reversed number after multiplying the current result by 10.
 3. Remove the last digit using `/ 10`.
-4. Repeat until the original number becomes zero.
-5. Check whether adding the next digit would cause integer overflow.
+4. Continue until the original number becomes zero.
+5. Check whether the result is within the 32-bit integer range.
 
-### Java Solution
+Using `long` prevents intermediate integer overflow.
+
+### 2.3 Java Solution
 
 ```java
 class Solution {
     public int reverse(int x) {
-        int rev = 0;
+        long reversed = 0;
 
         while (x != 0) {
             int digit = x % 10;
+
+            reversed = reversed * 10 + digit;
+
             x /= 10;
-
-            if (rev > Integer.MAX_VALUE / 10 ||
-                (rev == Integer.MAX_VALUE / 10 && digit > 7)) {
-                return 0;
-            }
-
-            if (rev < Integer.MIN_VALUE / 10 ||
-                (rev == Integer.MIN_VALUE / 10 && digit < -8)) {
-                return 0;
-            }
-
-            rev = rev * 10 + digit;
         }
 
-        return rev;
+        if (reversed < Integer.MIN_VALUE ||
+            reversed > Integer.MAX_VALUE) {
+            return 0;
+        }
+
+        return (int) reversed;
     }
 }
 ```
 
-### Dry Run
+### 2.4 Dry Run
 
+```text
 Input = 123
 
-| Iteration | Digit | Reversed |
-| --------- | ----: | -------: |
-| 1         |     3 |        3 |
-| 2         |     2 |       32 |
-| 3         |     1 |      321 |
+Digit = 3
+Reversed = 0 * 10 + 3 = 3
+
+Digit = 2
+Reversed = 3 * 10 + 2 = 32
+
+Digit = 1
+Reversed = 32 * 10 + 1 = 321
 
 Output = 321
+```
 
-### Complexity
+### 2.5 Complexity
 
-- Time: O(log₁₀ N)
-- Space: O(1)
+- Time: `O(log10 |N|)`.
+- Space: `O(1)`.
 
-### Important Concepts
-
-- `% 10` extracts the last digit.
-- `/ 10` removes the last digit.
-- `rev * 10 + digit` adds a digit to the reversed number.
-- `Integer.MAX_VALUE` and `Integer.MIN_VALUE` help prevent overflow.
+**Important Concepts:** Modulo, integer division, digit extraction, overflow handling, signed numbers.
 
 ---
 
 # 3. Palindrome Number
 
-**Platform:** LeetCode  
-**Topic:** Mathematics, Number Reversal  
-**Difficulty:** Easy
+**Problem:** [LeetCode 9 – Palindrome Number](https://leetcode.com/problems/palindrome-number/)
 
-**Problem:** Determine whether a number reads the same forward and backward.
+### 3.1 Problem Understanding
 
-**Problem Link:** https://leetcode.com/problems/palindrome-number/
+A palindrome number reads the same forward and backward.
 
-### Example
-
-Input:
+**Example:**
 
 ```text
-x = 121
+Input: 121
+Output: true
+
+Input: 123
+Output: false
+
+Input: -121
+Output: false
 ```
 
-Output:
+### 3.2 Logic
 
-```text
-true
-```
+A negative number cannot be a palindrome because the minus sign does not appear at the end.
 
-Explanation:
-
-121 reversed is also 121.
-
-Another example:
-
-Input:
-
-```text
-x = 123
-```
-
-Output:
-
-```text
-false
-```
-
-### Logic / Steps
-
-1. Negative numbers cannot be palindromes.
+1. If the number is negative, return false.
 2. Store the original number.
 3. Reverse the number digit by digit.
-4. Compare the reversed number with the original number.
-5. If both are equal, return true.
+4. Compare the reversed number with the original.
+5. If both are equal, the number is a palindrome.
 
-### Java Solution
+### 3.3 Java Solution
 
 ```java
 class Solution {
@@ -281,197 +230,195 @@ class Solution {
         }
 
         int original = x;
-        long rev = 0;
+        long reversed = 0;
 
         while (x > 0) {
             int digit = x % 10;
-            rev = rev * 10 + digit;
+
+            reversed = reversed * 10 + digit;
+
             x /= 10;
         }
 
-        return original == rev;
+        return original == reversed;
     }
 }
 ```
 
-### Dry Run
+### 3.4 Dry Run
 
+```text
 Input = 121
-
-| Iteration | Digit | Reversed |
-| --------- | ----: | -------: |
-| 1         |     1 |        1 |
-| 2         |     2 |       12 |
-| 3         |     1 |      121 |
 
 Original = 121
 
+Extract 1 -> reversed = 1
+Extract 2 -> reversed = 12
+Extract 1 -> reversed = 121
+
+Original = 121
 Reversed = 121
 
-Therefore, the answer is true.
+Output = true
+```
 
-### Complexity
+### 3.5 Complexity
 
-- Time: O(log₁₀ N)
-- Space: O(1)
+- Time: `O(log10 N)`.
+- Space: `O(1)`.
 
-### Important Concept
-
-A palindrome remains identical after reversing its digits.
-
-Examples:
-
-- 121 → Palindrome
-- 1331 → Palindrome
-- 123 → Not a palindrome
-- -121 → Not a palindrome
+**Important Concepts:** Number reversal, comparison, conditional statements.
 
 ---
 
 # 4. LCM and GCD
 
-**Platform:** GeeksforGeeks  
-**Topic:** Number Theory, Euclidean Algorithm  
-**Difficulty:** Basic
+**Problem:** [GeeksforGeeks – LCM and GCD](https://www.geeksforgeeks.org/problems/lcm-and-gcd4516/1)
 
-**Problem:** Find the Greatest Common Divisor (GCD) and Least Common Multiple (LCM) of two numbers.
+### 4.1 Problem Understanding
 
-**Problem Link:** https://www.geeksforgeeks.org/problems/lcm-and-gcd4516/1
+Given two numbers, find:
 
-### Understanding GCD
+- **GCD:** Greatest Common Divisor – the largest number that divides both numbers.
+- **LCM:** Least Common Multiple – the smallest positive number divisible by both numbers.
 
-GCD is the largest positive integer that divides two numbers without leaving a remainder.
+**Example:**
 
-Example:
+```text
+Input:
+A = 12
+B = 18
 
-12 and 18
-
-Factors of 12:
-1, 2, 3, 4, 6, 12
-
-Factors of 18:
-1, 2, 3, 6, 9, 18
-
+Output:
 GCD = 6
-
-### Understanding LCM
-
-LCM is the smallest positive number that is divisible by both numbers.
-
-For 12 and 18:
-
 LCM = 36
+```
 
-### Important Formulas
+### 4.2 Logic
+
+Use the Euclidean Algorithm to calculate GCD.
+
+The important property is:
 
 ```text
 GCD(a, b) = GCD(b, a % b)
-
-LCM(a, b) = (a / GCD(a, b)) * b
 ```
 
-### Java Solution – Euclidean Algorithm
+Continue until the second number becomes zero.
+
+Then calculate LCM using:
+
+```text
+LCM = (A / GCD) * B
+```
+
+Dividing before multiplying reduces the risk of overflow.
+
+### 4.3 Java Solution
 
 ```java
+import java.util.*;
+
 class Solution {
-    static long gcd(long a, long b) {
+    static ArrayList<Long> lcmAndGcd(long A, long B) {
+        long a = A;
+        long b = B;
+
         while (b != 0) {
-            long temp = b;
-            b = a % b;
-            a = temp;
+            long remainder = a % b;
+
+            a = b;
+            b = remainder;
         }
 
-        return a;
-    }
+        long gcd = a;
+        long lcm = (A == 0 || B == 0)
+                ? 0
+                : (A / gcd) * B;
 
-    static long lcm(long a, long b) {
-        if (a == 0 || b == 0) {
-            return 0;
-        }
+        ArrayList<Long> result = new ArrayList<>();
 
-        return (a / gcd(a, b)) * b;
+        result.add(lcm);
+        result.add(gcd);
+
+        return result;
     }
 }
 ```
 
-### Dry Run
+### 4.4 Dry Run
 
-Find GCD of 12 and 18.
+```text
+A = 12
+B = 18
 
-|   a |   b | a % b |
-| --: | --: | ----: |
-|  12 |  18 |    12 |
-|  18 |  12 |     6 |
-|  12 |   6 |     0 |
+Step 1:
+12 % 18 = 12
+
+Step 2:
+18 % 12 = 6
+
+Step 3:
+12 % 6 = 0
 
 GCD = 6
 
-LCM:
-
-```text
 LCM = (12 / 6) * 18
+    = 2 * 18
+    = 36
+
+Output:
 LCM = 36
+GCD = 6
 ```
 
-### Complexity
+### 4.5 Complexity
 
-- Time: O(log(min(a, b)))
-- Space: O(1)
+- Time: `O(log(min(A, B)))`.
+- Space: `O(1)`.
 
-### Important Concept
-
-The Euclidean Algorithm is one of the most important number theory techniques used in competitive programming.
+**Important Concepts:** Euclidean Algorithm, modulo, GCD, LCM, mathematical optimization.
 
 ---
 
 # 5. Armstrong Numbers
 
-**Platform:** GeeksforGeeks  
-**Topic:** Mathematics, Digit Manipulation  
-**Difficulty:** Easy
+**Problem:** [GeeksforGeeks – Armstrong Numbers](https://www.geeksforgeeks.org/problems/armstrong-numbers2727/1)
 
-**Problem:** Check whether a number is equal to the sum of its digits, each raised to the power of the total number of digits.
+### 5.1 Problem Understanding
 
-**Problem Link:** https://www.geeksforgeeks.org/problems/armstrong-numbers2727/1
+An Armstrong number is a number equal to the sum of its digits, each raised to the power of the total number of digits.
 
-### Example
-
-Input:
+For a three-digit number:
 
 ```text
-153
-```
-
-Output:
-
-```text
-true
-```
-
-Explanation:
-
-153 contains 3 digits.
-
-```text
-1³ + 5³ + 3³
-
-= 1 + 125 + 27
-
-= 153
+153 = 1³ + 5³ + 3³
+153 = 1 + 125 + 27
+153 = 153
 ```
 
 Therefore, 153 is an Armstrong number.
 
-### Logic / Steps
+**Example:**
+
+```text
+Input: 153
+Output: true
+
+Input: 123
+Output: false
+```
+
+### 5.2 Logic
 
 1. Count the number of digits.
 2. Store the original number.
-3. Extract each digit using `% 10`.
-4. Raise each digit to the digit count.
-5. Add the results.
+3. Extract each digit.
+4. Raise the digit to the number of digits.
+5. Add the result to the sum.
 6. Compare the sum with the original number.
 
-### Java Solution
+### 5.3 Java Solution
 
 ```java
 class Solution {
@@ -482,11 +429,14 @@ class Solution {
 
         int original = n;
         int digits = String.valueOf(n).length();
-        int sum = 0;
+
+        long sum = 0;
 
         while (n > 0) {
             int digit = n % 10;
-            sum += (int) Math.pow(digit, digits);
+
+            sum += (long) Math.pow(digit, digits);
+
             n /= 10;
         }
 
@@ -495,87 +445,98 @@ class Solution {
 }
 ```
 
-### Dry Run
+### 5.4 Dry Run
 
+```text
 Input = 153
 
-| Digit | Calculation | Result |
-| ----- | ----------- | -----: |
-| 1     | 1³          |      1 |
-| 5     | 5³          |    125 |
-| 3     | 3³          |     27 |
+Number of digits = 3
 
-Total = 1 + 125 + 27 = 153
+Digit 3:
+3³ = 27
+Sum = 27
+
+Digit 5:
+5³ = 125
+Sum = 152
+
+Digit 1:
+1³ = 1
+Sum = 153
+
+Original = 153
+Sum = 153
 
 Output = true
+```
 
-### Complexity
+### 5.5 Complexity
 
-- Time: O(log₁₀ N)
-- Space: O(1)
+- Time: `O(D)`, where D is the number of digits.
+- Space: `O(1)` auxiliary space.
 
-### Important Concept
-
-Do not confuse Armstrong numbers with palindrome numbers.
-
-An Armstrong number checks digit powers and their sum, while a palindrome checks whether the reversed number is equal to the original.
+**Important Concepts:** Digit extraction, exponentiation, number properties.
 
 ---
 
 # 6. Sum of All Divisors 1 to N
 
-**Platform:** GeeksforGeeks  
-**Topic:** Mathematics, Divisors, Optimization  
-**Difficulty:** Basic
+**Problem:** [GeeksforGeeks – Sum of All Divisors from 1 to N](https://www.geeksforgeeks.org/problems/sum-of-all-divisors-from-1-to-n4738/1)
 
-**Problem:** Find the sum of the divisors of every number from 1 to N.
+### 6.1 Problem Understanding
 
-**Problem Link:** https://www.geeksforgeeks.org/problems/sum-of-all-divisors-from-1-to-n4738/1
+Given an integer `N`, calculate the sum of the divisors of every number from `1` to `N`.
 
-### Example
-
-Input:
+**Example:**
 
 ```text
-N = 4
+Input: N = 4
+
+Divisors of 1 = 1
+Divisors of 2 = 1 + 2 = 3
+Divisors of 3 = 1 + 3 = 4
+Divisors of 4 = 1 + 2 + 4 = 7
+
+Total = 1 + 3 + 4 + 7
+
+Output = 15
 ```
 
-Divisors:
+### 6.2 Logic
+
+A direct approach checks every possible divisor for every number.
+
+An optimized approach observes that a number `i` is a divisor of:
 
 ```text
-1 → 1
-2 → 1 + 2 = 3
-3 → 1 + 3 = 4
-4 → 1 + 2 + 4 = 7
+i, 2i, 3i, 4i, ...
 ```
 
-Output:
+Therefore, its contribution is `i` for every multiple up to `N`.
+
+The number of multiples is:
 
 ```text
-15
+N / i
 ```
 
-Explanation:
+So the total sum is calculated by adding:
 
 ```text
-1 + 3 + 4 + 7 = 15
+i * (N / i)
 ```
 
-### Approach 1 – Brute Force
+for every `i` from 1 to N.
 
-Check every possible divisor for every number.
+### 6.3 Java Solution
 
 ```java
 class Solution {
-    static long sumOfDivisors(int n) {
+    public static long sumOfDivisors(int N) {
         long sum = 0;
 
-        for (int i = 1; i <= n; i++) {
-            for (int j = 1; j <= i; j++) {
-                if (i % j == 0) {
-                    sum += j;
-                }
-            }
+        for (int i = 1; i <= N; i++) {
+            sum += (long) i * (N / i);
         }
 
         return sum;
@@ -583,119 +544,84 @@ class Solution {
 }
 ```
 
-Complexity:
-
-- Time: O(N²)
-- Space: O(1)
-
-### Approach 2 – Optimized Contribution Method
-
-Instead of checking every number individually, observe that a divisor contributes to all its multiples.
-
-For example:
-
-1 divides 1, 2, 3, 4.
-2 divides 2 and 4.
-3 divides 3.
-4 divides 4.
-
-Therefore:
+### 6.4 Dry Run
 
 ```text
-Answer = 1 × (N / 1)
-       + 2 × (N / 2)
-       + 3 × (N / 3)
-       + ...
-       + N × (N / N)
-```
-
-### Java Solution – Optimized
-
-```java
-class Solution {
-    static long sumOfDivisors(int n) {
-        long sum = 0;
-
-        for (int i = 1; i <= n; i++) {
-            sum += (long) i * (n / i);
-        }
-
-        return sum;
-    }
-}
-```
-
-### Dry Run
-
 N = 4
 
-| Divisor | Multiples up to N | Contribution |
-| ------: | ----------------: | -----------: |
-|       1 |                 4 |    1 × 4 = 4 |
-|       2 |                 2 |    2 × 2 = 4 |
-|       3 |                 1 |    3 × 1 = 3 |
-|       4 |                 1 |    4 × 1 = 4 |
+i = 1:
+1 * (4 / 1) = 4
 
-Total = 4 + 4 + 3 + 4 = 15
+i = 2:
+2 * (4 / 2) = 4
 
-### Complexity
+i = 3:
+3 * (4 / 3) = 3
 
-- Time: O(N)
-- Space: O(1)
+i = 4:
+4 * (4 / 4) = 4
 
-### Important Concept
+Total = 4 + 4 + 3 + 4
 
-This is a contribution technique.
+Output = 15
+```
 
-Instead of asking which divisors belong to each number, ask how many numbers each divisor contributes to.
+### 6.5 Complexity
+
+- Time: `O(N)`.
+- Space: `O(1)`.
+
+**Important Concepts:** Divisors, multiples, contribution technique, mathematical optimization.
 
 ---
 
 # 7. Check Prime Number
 
-**Platform:** GeeksforGeeks  
-**Topic:** Number Theory, Prime Numbers  
-**Difficulty:** Easy
+**Problem:** [GeeksforGeeks – Prime Number](https://www.geeksforgeeks.org/problems/prime-number2314/1)
 
-**Problem:** Determine whether a given number is prime.
+### 7.1 Problem Understanding
 
-**Problem Link:** https://www.geeksforgeeks.org/problems/prime-number2314/1
+A prime number is a natural number greater than 1 that has exactly two positive divisors:
 
-### What Is a Prime Number?
+- 1
+- The number itself
 
-A prime number is a number greater than 1 that has exactly two positive factors:
+**Example:**
 
-1. 1
-2. The number itself
+```text
+Input: 7
+Output: true
 
-Examples:
+Input: 9
+Output: false
+```
 
-- 2 → Prime
-- 3 → Prime
-- 5 → Prime
-- 7 → Prime
-- 9 → Not prime
-- 1 → Not prime
+### 7.2 Logic
 
-### Logic / Steps
+A brute-force approach checks all numbers from 2 to `N - 1`.
 
-1. Numbers less than or equal to 1 are not prime.
-2. Check possible divisors starting from 2.
-3. Only check up to the square root of the number.
-4. If any divisor divides the number, it is not prime.
-5. Otherwise, it is prime.
+An optimized approach checks only up to the square root of N.
 
-### Java Solution
+Why?
+
+If a number has a divisor greater than its square root, it must also have a corresponding divisor smaller than its square root.
+
+1. If `N <= 1`, return false.
+2. Check divisors from 2 to `sqrt(N)`.
+3. If any divisor divides N completely, return false.
+4. Otherwise, return true.
+
+### 7.3 Java Solution
 
 ```java
 class Solution {
-    static boolean isPrime(int n) {
-        if (n <= 1) {
+    static boolean isPrime(int N) {
+        if (N <= 1) {
             return false;
         }
 
-        for (int i = 2; i <= n / i; i++) {
-            if (n % i == 0) {
+        for (int i = 2; i <= N / i; i++) {
+            if (N % i == 0) {
                 return false;
             }
         }
@@ -705,100 +631,91 @@ class Solution {
 }
 ```
 
-### Why Check Only Up to Square Root?
-
-Suppose:
+### 7.4 Dry Run
 
 ```text
-36 = 2 × 18
-36 = 3 × 12
-36 = 4 × 9
-36 = 6 × 6
+N = 7
+
+Check i = 2:
+7 % 2 != 0
+
+Check i = 3:
+3 > 7 / 3
+Stop checking.
+
+No divisor found.
+
+Output = true
 ```
 
-After reaching the square root, the factor pairs start repeating in reverse.
+### 7.5 Complexity
 
-Therefore, checking beyond the square root is unnecessary.
+- Time: `O(√N)`.
+- Space: `O(1)`.
 
-### Complexity
-
-- Time: O(√N)
-- Space: O(1)
-
-### Important Concept
-
-The square-root optimization is commonly used in prime checking and divisor problems.
+**Important Concepts:** Prime numbers, divisibility, square root optimization.
 
 ---
 
 # 8. Sieve of Eratosthenes
 
-**Platform:** GeeksforGeeks  
-**Topic:** Number Theory, Prime Number Optimization  
-**Difficulty:** Medium
+**Problem:** [GeeksforGeeks – Sieve of Eratosthenes](https://www.geeksforgeeks.org/problems/sieve-of-eratosthenes5242/1)
 
-**Problem:** Find all prime numbers up to a given number N.
+### 8.1 Problem Understanding
 
-**Problem Link:** https://www.geeksforgeeks.org/problems/sieve-of-eratosthenes5242/1
+Given a number `N`, find all prime numbers smaller than or equal to N.
 
-### Example
-
-Input:
+**Example:**
 
 ```text
-N = 10
+Input: N = 10
+
+Output: [2, 3, 5, 7]
 ```
 
-Output:
+### 8.2 Logic
 
-```text
-2 3 5 7
-```
+Instead of checking every number separately, use an array to mark non-prime numbers.
 
-### Understanding the Algorithm
+1. Initially, assume every number is prime.
+2. Mark 0 and 1 as non-prime.
+3. Start from 2.
+4. If a number is still prime, mark all its multiples as non-prime.
+5. Start marking from its square because smaller multiples have already been handled.
+6. Continue until the square root of N.
+7. Collect the remaining prime numbers.
 
-Instead of checking every number individually for primality, eliminate multiples of prime numbers.
-
-### Logic / Steps
-
-1. Create a boolean array of size N + 1.
-2. Initially consider every number prime.
-3. Mark 0 and 1 as not prime.
-4. Start from 2.
-5. Mark all multiples of 2 as not prime.
-6. Move to the next unmarked number.
-7. Continue until the square root of N.
-8. Remaining unmarked numbers are prime.
-
-### Java Solution
+### 8.3 Java Solution
 
 ```java
+import java.util.*;
+
 class Solution {
-    static List<Integer> sieve(int n) {
-        boolean[] prime = new boolean[n + 1];
+    static ArrayList<Integer> sieveOfEratosthenes(int N) {
+        boolean[] isPrime = new boolean[N + 1];
 
-        Arrays.fill(prime, true);
+        Arrays.fill(isPrime, true);
 
-        if (n >= 0) {
-            prime[0] = false;
+        if (N >= 0) {
+            isPrime[0] = false;
         }
 
-        if (n >= 1) {
-            prime[1] = false;
+        if (N >= 1) {
+            isPrime[1] = false;
         }
 
-        for (int i = 2; i <= n / i; i++) {
-            if (prime[i]) {
-                for (int j = i * i; j <= n; j += i) {
-                    prime[j] = false;
+        for (int i = 2; i <= N / i; i++) {
+            if (isPrime[i]) {
+                for (int j = i * i; j <= N; j += i) {
+                    isPrime[j] = false;
                 }
             }
         }
 
-        List<Integer> result = new ArrayList<>();
+        ArrayList<Integer> result = new ArrayList<>();
 
-        for (int i = 2; i <= n; i++) {
-            if (prime[i]) {
+        for (int i = 2; i <= N; i++) {
+            if (isPrime[i]) {
                 result.add(i);
             }
         }
@@ -808,94 +725,86 @@ class Solution {
 }
 ```
 
-### Dry Run
+### 8.4 Dry Run
 
+```text
 N = 10
 
 Initially:
-
-```text
 2 3 4 5 6 7 8 9 10
-```
 
-After marking multiples of 2:
+Multiples of 2:
+Remove 4, 6, 8, 10
 
-```text
-2 3 5 7 9
-```
+Multiples of 3:
+Remove 9
 
-After marking multiples of 3:
-
-```text
-2 3 5 7
-```
-
-Final prime numbers:
-
-```text
+Remaining prime numbers:
 2, 3, 5, 7
+
+Output:
+[2, 3, 5, 7]
 ```
 
-### Complexity
+### 8.5 Complexity
 
-- Time: O(N log log N)
-- Space: O(N)
+- Time: `O(N log log N)`.
+- Space: `O(N)`.
 
-### Important Concept
-
-The Sieve of Eratosthenes is useful when multiple prime-number queries need to be answered within the same range.
+**Important Concepts:** Prime numbers, boolean arrays, marking multiples, preprocessing.
 
 ---
 
 # 9. Power of Two
 
-**Platform:** LeetCode  
-**Topic:** Bit Manipulation  
-**Difficulty:** Easy
+**Problem:** [LeetCode 231 – Power of Two](https://leetcode.com/problems/power-of-two/)
 
-**Problem:** Determine whether a given integer is a power of two.
+### 9.1 Problem Understanding
 
-**Problem Link:** https://leetcode.com/problems/power-of-two/
+Given an integer `n`, determine whether it is a power of two.
 
-### Example
-
-Input:
+Examples:
 
 ```text
-n = 16
-```
-
-Output:
-
-```text
-true
-```
-
-Explanation:
-
-```text
+1  = 2⁰
+2  = 2¹
+4  = 2²
+8  = 2³
 16 = 2⁴
 ```
 
-### Understanding Bit Manipulation
-
-Powers of two have exactly one set bit in their binary representation.
-
-| Number | Binary |
-| -----: | ------ |
-|      1 | 0001   |
-|      2 | 0010   |
-|      4 | 0100   |
-|      8 | 1000   |
-|     16 | 10000  |
-
-For a power of two:
+**Example:**
 
 ```text
-n & (n - 1) = 0
+Input: 16
+Output: true
+
+Input: 12
+Output: false
 ```
 
-### Java Solution – Bit Manipulation
+### 9.2 Logic
+
+Use a bit manipulation technique.
+
+A positive power of two has exactly one set bit in its binary representation.
+
+For example:
+
+```text
+8 = 1000
+7 = 0111
+
+8 & 7 = 0000
+```
+
+Therefore:
+
+1. Check whether `n` is positive.
+2. Perform `n & (n - 1)`.
+3. If the result is zero, it is a power of two.
+
+### 9.3 Java Solution
 
 ```java
 class Solution {
@@ -905,95 +814,73 @@ class Solution {
 }
 ```
 
-### Example
-
-For n = 8:
+### 9.4 Dry Run
 
 ```text
-8     = 1000
-7     = 0111
+n = 8
 
-8 & 7 = 0000
+Binary of 8     = 1000
+Binary of 7     = 0111
+
+1000
+0111
+----
+0000
+
+Result = 0
+
+Output = true
 ```
 
-Therefore, 8 is a power of two.
+### 9.5 Complexity
 
-### Complexity
+- Time: `O(1)` for a fixed-width integer.
+- Space: `O(1)`.
 
-- Time: O(1)
-- Space: O(1)
-
-### Important Concept
-
-Learn these operators:
-
-- `&` – Bitwise AND
-- `|` – Bitwise OR
-- `^` – Bitwise XOR
-- `~` – Bitwise NOT
-- `<<` – Left shift
-- `>>` – Right shift
+**Important Concepts:** Bitwise AND, binary representation, bit manipulation.
 
 ---
 
 # 10. Pow(x, n)
 
-**Platform:** LeetCode  
-**Topic:** Binary Exponentiation, Recursion, Optimization  
-**Difficulty:** Medium
+**Problem:** [LeetCode 50 – Pow(x, n)](https://leetcode.com/problems/powx-n/)
 
-**Problem:** Calculate x raised to the power n.
+### 10.1 Problem Understanding
 
-**Problem Link:** https://leetcode.com/problems/powx-n/
-
-### Example
-
-Input:
+Implement the power function:
 
 ```text
-x = 2.0
-n = 10
+xⁿ
 ```
 
-Output:
+Return the value of `x` raised to the power `n`.
+
+**Example:**
 
 ```text
+Input:
+x = 2.0
+n = 10
+
+Output:
 1024.0
 ```
 
-Explanation:
+### 10.2 Logic
 
-```text
-2¹⁰ = 1024
-```
+A simple approach multiplies x by itself n times.
 
-### Approach 1 – Brute Force
+An optimized approach uses Binary Exponentiation.
 
-Multiply x by itself n times.
-
-```java
-double result = 1;
-
-for (int i = 0; i < n; i++) {
-    result *= x;
-}
-```
-
-Time Complexity: O(N)
-
-This approach is inefficient for large values of n.
-
-### Approach 2 – Binary Exponentiation
-
-Instead of multiplying n times, repeatedly square the base.
-
-Rules:
+Key observations:
 
 - If the exponent is even, square the base and halve the exponent.
-- If the exponent is odd, multiply the result by the base and decrease the exponent.
-- For a negative exponent, calculate the reciprocal.
+- If the exponent is odd, multiply the result by the base and reduce the exponent.
+- For negative exponents, calculate the positive power and take its reciprocal.
 
-### Java Solution – Optimized
+Use `long` for the exponent because the input can be `Integer.MIN_VALUE`.
+
+### 10.3 Java Solution
 
 ```java
 class Solution {
@@ -1005,7 +892,7 @@ class Solution {
             power = -power;
         }
 
-        double result = 1;
+        double result = 1.0;
 
         while (power > 0) {
             if (power % 2 == 1) {
@@ -1021,91 +908,88 @@ class Solution {
 }
 ```
 
-### Dry Run
-
-Input:
+### 10.4 Dry Run
 
 ```text
 x = 2
 n = 10
-```
 
-| Step | Power |  Base | Result |
-| ---- | ----: | ----: | -----: |
-| 1    |    10 |     2 |      1 |
-| 2    |     5 |     4 |      1 |
-| 3    |     2 |    16 |      4 |
-| 4    |     1 |   256 |      4 |
-| 5    |     0 | 65536 |   1024 |
+result = 1
+
+10 is even:
+x = 4
+power = 5
+
+5 is odd:
+result = 1 * 4 = 4
+x = 16
+power = 2
+
+2 is even:
+x = 256
+power = 1
+
+1 is odd:
+result = 4 * 256 = 1024
 
 Output = 1024
+```
 
-### Complexity
+### 10.5 Complexity
 
-- Time: O(log N)
-- Space: O(1)
+- Time: `O(log |N|)`.
+- Space: `O(1)`.
 
-### Important Concept
-
-Binary Exponentiation is an important optimization technique.
-
-Also remember why `long` is used for the exponent: negating `Integer.MIN_VALUE` overflows an `int`.
+**Important Concepts:** Binary Exponentiation, exponentiation, negative powers, overflow handling.
 
 ---
 
 # 11. Factorial Trailing Zeroes
 
-**Platform:** LeetCode  
-**Topic:** Mathematics, Factorials  
-**Difficulty:** Medium
+**Problem:** [LeetCode 172 – Factorial Trailing Zeroes](https://leetcode.com/problems/factorial-trailing-zeroes/)
 
-**Problem:** Find the number of trailing zeroes in n factorial.
+### 11.1 Problem Understanding
 
-**Problem Link:** https://leetcode.com/problems/factorial-trailing-zeroes/
+Given an integer `n`, find the number of trailing zeroes in `n!`.
 
-### Example
+A trailing zero is a zero at the end of a number.
 
-Input:
+**Example:**
 
 ```text
-n = 10
+Input: 5
+
+5! = 120
+
+Output: 1
 ```
 
-Output:
+### 11.2 Logic
 
-```text
-2
-```
+A trailing zero is created by multiplying 2 and 5.
 
-Explanation:
-
-```text
-10! = 3628800
-```
-
-There are two trailing zeroes.
-
-### Understanding the Logic
-
-A trailing zero is created by multiplying:
-
-```text
-10 = 2 × 5
-```
-
-In a factorial, factors of 2 are more common than factors of 5.
+In a factorial, there are usually more factors of 2 than factors of 5.
 
 Therefore, count the number of factors of 5.
 
-### Formula
+But some numbers contribute multiple factors:
 
 ```text
-Trailing Zeroes = n/5 + n/25 + n/125 + ...
+5  -> one factor of 5
+10 -> one factor of 5
+25 -> two factors of 5
+50 -> one factor of 5
 ```
 
-Continue until the divisor becomes greater than n.
+Formula:
 
-### Java Solution
+```text
+Count = n/5 + n/25 + n/125 + ...
+```
+
+Continue until the division becomes zero.
+
+### 11.3 Java Solution
 
 ```java
 class Solution {
@@ -1122,56 +1006,41 @@ class Solution {
 }
 ```
 
-### Dry Run
-
-Input = 100
-
-| Division | Result |
-| -------- | -----: |
-| 100 / 5  |     20 |
-| 20 / 5   |      4 |
-| 4 / 5    |      0 |
-
-Total:
+### 11.4 Dry Run
 
 ```text
-20 + 4 = 24
+n = 25
+
+25 / 5 = 5
+Count = 5
+
+5 / 5 = 1
+Count = 6
+
+1 / 5 = 0
+Stop.
+
+Output = 6
 ```
 
-Output = 24
+### 11.5 Complexity
 
-### Complexity
+- Time: `O(log5 N)`.
+- Space: `O(1)`.
 
-- Time: O(log₅ N)
-- Space: O(1)
-
-### Important Concept
-
-Never calculate the complete factorial to solve this problem.
-
-Factorial values become extremely large. Counting factors of 5 is sufficient.
+**Important Concepts:** Factorials, prime factorization, mathematical counting.
 
 ---
 
 # 12. Fibonacci Number
 
-**Platform:** LeetCode  
-**Topic:** Recursion, Dynamic Programming  
-**Difficulty:** Easy
+**Problem:** [LeetCode 509 – Fibonacci Number](https://leetcode.com/problems/fibonacci-number/)
 
-**Problem:** Find the nth Fibonacci number.
+### 12.1 Problem Understanding
 
-**Problem Link:** https://leetcode.com/problems/fibonacci-number/
+The Fibonacci sequence is a sequence in which each number is the sum of the previous two numbers.
 
-### Understanding Fibonacci Series
-
-Each number is the sum of the previous two numbers.
-
-```text
-0, 1, 1, 2, 3, 5, 8, 13, 21, 34...
-```
-
-### Formula
+Definition:
 
 ```text
 F(0) = 0
@@ -1180,253 +1049,203 @@ F(1) = 1
 F(n) = F(n - 1) + F(n - 2)
 ```
 
-### Example
+Sequence:
 
-Input:
+```text
+0, 1, 1, 2, 3, 5, 8, 13, 21, ...
+```
+
+**Example:**
+
+```text
+Input: n = 4
+Output: 3
+```
+
+### 12.2 Logic
+
+A recursive solution repeats calculations.
+
+An iterative solution is more efficient:
+
+1. Handle n = 0.
+2. Initialize the first two Fibonacci values.
+3. Add the previous two values.
+4. Update the variables.
+5. Continue until the required position.
+
+### 12.3 Java Solution
+
+```java
+class Solution {
+    public int fib(int n) {
+        if (n <= 1) {
+            return n;
+        }
+
+        int first = 0;
+        int second = 1;
+
+        for (int i = 2; i <= n; i++) {
+            int next = first + second;
+
+            first = second;
+            second = next;
+        }
+
+        return second;
+    }
+}
+```
+
+### 12.4 Dry Run
 
 ```text
 n = 5
-```
 
-Output:
+first = 0
+second = 1
 
-```text
-5
-```
+i = 2:
+next = 0 + 1 = 1
 
-Explanation:
+i = 3:
+next = 1 + 1 = 2
 
-```text
-F(0) = 0
-F(1) = 1
-F(2) = 1
-F(3) = 2
-F(4) = 3
-F(5) = 5
-```
+i = 4:
+next = 1 + 2 = 3
 
-### Approach 1 – Recursion
-
-```java
-class Solution {
-    public int fib(int n) {
-        if (n <= 1) {
-            return n;
-        }
-
-        return fib(n - 1) + fib(n - 2);
-    }
-}
-```
-
-Complexity:
-
-- Time: O(2^N), approximately
-- Space: O(N) recursion stack
-
-### Approach 2 – Iterative Optimization
-
-```java
-class Solution {
-    public int fib(int n) {
-        if (n <= 1) {
-            return n;
-        }
-
-        int a = 0;
-        int b = 1;
-
-        for (int i = 2; i <= n; i++) {
-            int c = a + b;
-            a = b;
-            b = c;
-        }
-
-        return b;
-    }
-}
-```
-
-### Dry Run
-
-Input = 5
-
-| Iteration |   a |   b |   c |
-| --------- | --: | --: | --: |
-| Initial   |   0 |   1 |   - |
-| 2         |   1 |   1 |   1 |
-| 3         |   1 |   2 |   2 |
-| 4         |   2 |   3 |   3 |
-| 5         |   3 |   5 |   5 |
+i = 5:
+next = 2 + 3 = 5
 
 Output = 5
+```
 
-### Complexity
+### 12.5 Complexity
 
-Optimized approach:
+- Time: `O(N)`.
+- Space: `O(1)`.
 
-- Time: O(N)
-- Space: O(1)
-
-### Important Concept
-
-Understand the difference between:
-
-- Recursion
-- Iteration
-- Memoization
-- Tabulation
-- Space optimization
+**Important Concepts:** Recurrence relation, iteration, recursion optimization, variable updates.
 
 ---
 
 # 13. Sum of First N Terms
 
-**Platform:** GeeksforGeeks  
-**Topic:** Recursion, Mathematical Series  
-**Difficulty:** Basic
+**Problem:** [GeeksforGeeks – Sum of First N Terms](https://www.geeksforgeeks.org/problems/sum-of-first-n-terms5843/1)
 
-**Problem:** Find the sum of the cubes of the first N natural numbers using recursion.
+### 13.1 Problem Understanding
 
-**Problem Link:** https://www.geeksforgeeks.org/problems/sum-of-first-n-terms5843/1
-
-### Understanding the Series
+For this GeeksforGeeks problem, calculate the sum of cubes of the first N natural numbers.
 
 ```text
-1³ + 2³ + 3³ + 4³ + ... + N³
+1³ + 2³ + 3³ + ... + N³
 ```
 
-### Example
-
-Input:
+The mathematical formula is:
 
 ```text
-N = 4
+Sum = (N × (N + 1) / 2)²
 ```
 
-Output:
+**Example:**
 
 ```text
-100
+Input: N = 3
+
+Sum = 1³ + 2³ + 3³
+    = 1 + 8 + 27
+    = 36
+
+Output: 36
 ```
 
-Explanation:
+### 13.2 Logic
 
-```text
-1³ + 2³ + 3³ + 4³
+Instead of calculating every cube individually:
 
-= 1 + 8 + 27 + 64
+1. Calculate the sum of the first N natural numbers.
+2. Square that result.
+3. Return the final sum.
 
-= 100
-```
+Use `long` to reduce the risk of integer overflow.
 
-### Recursion Logic
-
-1. If n becomes 0, return 0.
-2. Calculate the cube of n.
-3. Add the result of the previous recursive call.
-4. Continue until the base condition is reached.
-
-### Java Solution – Recursion
+### 13.3 Java Solution
 
 ```java
 class Solution {
-    static long sumOfSeries(long n) {
-        if (n == 0) {
-            return 0;
-        }
+    long sumOfSeries(long N) {
+        long sum = N * (N + 1) / 2;
 
-        return n * n * n + sumOfSeries(n - 1);
+        return sum * sum;
     }
 }
 ```
 
-### Dry Run
-
-For N = 3:
+### 13.4 Dry Run
 
 ```text
-sum(3)
-= 3³ + sum(2)
+N = 3
 
-= 27 + 2³ + sum(1)
+sum = 3 * (3 + 1) / 2
+    = 3 * 4 / 2
+    = 6
 
-= 27 + 8 + 1³ + sum(0)
+Answer = 6 * 6
+       = 36
 
-= 27 + 8 + 1 + 0
-
-= 36
+Output = 36
 ```
 
-### Mathematical Formula
+### 13.5 Complexity
 
-```text
-1³ + 2³ + ... + N³
+- Time: `O(1)`.
+- Space: `O(1)`.
 
-= [N × (N + 1) / 2]²
-```
-
-### Complexity
-
-Recursive approach:
-
-- Time: O(N)
-- Space: O(N) recursion stack
-
-### Important Concept
-
-Every recursive solution needs:
-
-1. A base case.
-2. A recursive call.
-3. Progress toward the base case.
-
-Be careful with large N because the recursive call stack can become deep and intermediate calculations can overflow.
+**Important Concepts:** Mathematical formulas, series, optimization.
 
 ---
 
 # 14. Fizz Buzz
 
-**Platform:** LeetCode  
-**Topic:** Loops, Conditional Statements, Strings  
-**Difficulty:** Easy
+**Problem:** [LeetCode 412 – Fizz Buzz](https://leetcode.com/problems/fizz-buzz/)
 
-**Problem:** For every number from 1 to n:
+### 14.1 Problem Understanding
 
-- If divisible by 3, return "Fizz".
-- If divisible by 5, return "Buzz".
-- If divisible by both 3 and 5, return "FizzBuzz".
+Given an integer `n`, return a list of strings from 1 to n.
+
+Rules:
+
+- If divisible by 3, return `"Fizz"`.
+- If divisible by 5, return `"Buzz"`.
+- If divisible by both 3 and 5, return `"FizzBuzz"`.
 - Otherwise, return the number as a string.
 
-**Problem Link:** https://leetcode.com/problems/fizz-buzz/
-
-### Example
-
-Input:
+**Example:**
 
 ```text
-n = 5
-```
+Input: n = 5
 
 Output:
-
-```text
 ["1", "2", "Fizz", "4", "Buzz"]
 ```
 
-### Logic / Steps
+### 14.2 Logic
 
-1. Create an empty list of strings.
-2. Run a loop from 1 to n.
-3. Check divisibility by both 3 and 5 first.
-4. Otherwise check divisibility by 3.
-5. Otherwise check divisibility by 5.
-6. If none match, convert the number into a string.
-7. Return the list.
+1. Loop from 1 to n.
+2. Check divisibility by both 3 and 5 first.
+3. Otherwise, check divisibility by 3.
+4. Otherwise, check divisibility by 5.
+5. If none match, convert the number to a string.
+6. Add each result to the list.
 
-### Java Solution
+Checking both first is important because numbers divisible by 15 are also divisible by 3 and 5.
+
+### 14.3 Java Solution
 
 ```java
+import java.util.*;
+
 class Solution {
     public List<String> fizzBuzz(int n) {
         List<String> result = new ArrayList<>();
@@ -1448,84 +1267,70 @@ class Solution {
 }
 ```
 
-### Dry Run
+### 14.4 Dry Run
 
-Input = 15
+```text
+n = 5
 
-| Number | Condition            | Result   |
-| -----: | -------------------- | -------- |
-|      1 | None                 | 1        |
-|      2 | None                 | 2        |
-|      3 | Divisible by 3       | Fizz     |
-|      5 | Divisible by 5       | Buzz     |
-|      9 | Divisible by 3       | Fizz     |
-|     10 | Divisible by 5       | Buzz     |
-|     15 | Divisible by 3 and 5 | FizzBuzz |
+i = 1 -> "1"
+i = 2 -> "2"
+i = 3 -> "Fizz"
+i = 4 -> "4"
+i = 5 -> "Buzz"
 
-### Complexity
+Output:
+["1", "2", "Fizz", "4", "Buzz"]
+```
 
-- Time: O(N)
-- Space: O(N) for the output list
+### 14.5 Complexity
 
-### Important Concept
+- Time: `O(N)`.
+- Space: `O(N)` for the output list.
 
-Always check the most specific condition first.
-
-If you check divisibility by 3 before checking divisibility by 15, multiples of 15 will incorrectly become Fizz.
+**Important Concepts:** Loops, modulo, conditional statements, String conversion.
 
 ---
 
 # 15. Star Pattern Loops – Solid Square
 
-**Platform:** GeeksforGeeks  
-**Topic:** Patterns, Nested Loops  
-**Difficulty:** Easy
+**Problem:** [GeeksforGeeks – Print Square Wall](https://www.geeksforgeeks.org/problems/print-square-wall-1605682270/1)
 
-**Problem:** Print a solid square pattern using stars.
+### 15.1 Problem Understanding
 
-**Problem Link:** https://www.geeksforgeeks.org/problems/print-square-wall-1605682270/1
+Print a solid square pattern using stars.
 
-### Example
+For a given size `N`, print N rows and N columns of stars.
 
-Input:
+**Example:**
 
 ```text
-n = 4
-```
+Input: N = 4
 
 Output:
 
-```text
-****
-****
-****
-****
+* * * *
+* * * *
+* * * *
+* * * *
 ```
 
-### Understanding Nested Loops
+### 15.2 Logic
 
-A solid square contains:
+Use nested loops.
 
-- N rows.
-- N columns.
-- N × N stars.
+- The outer loop controls the rows.
+- The inner loop controls the columns.
+- Print one star for every column.
+- Move to the next line after each row.
 
-### Logic / Steps
-
-1. Start an outer loop for rows.
-2. Start an inner loop for columns.
-3. Print one star during every inner-loop iteration.
-4. After each row, move to the next line.
-5. Repeat until all rows are completed.
-
-### Java Solution
+### 15.3 Java Solution
 
 ```java
 class Solution {
     static void printSquare(int n) {
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
-                System.out.print("*");
+                System.out.print("* ");
             }
 
             System.out.println();
@@ -1534,186 +1339,235 @@ class Solution {
 }
 ```
 
-### Dry Run
+### 15.4 Dry Run
 
-Input = 3
+```text
+N = 3
 
-| Outer Loop (Rows) | Inner Loop (Columns) | Output |
-| ----------------: | -------------------- | ------ |
-|                 1 | 3 iterations         | \*\*\* |
-|                 2 | 3 iterations         | \*\*\* |
-|                 3 | 3 iterations         | \*\*\* |
+Outer loop i = 0:
+* * *
+
+Outer loop i = 1:
+* * *
+
+Outer loop i = 2:
+* * *
 
 Output:
 
-```text
-***
-***
-***
+* * *
+* * *
+* * *
 ```
 
-### Complexity
+### 15.5 Complexity
 
-- Time: O(N²)
-- Space: O(1), excluding output storage
+- Time: `O(N²)` – N rows and N columns.
+- Auxiliary space: `O(1)`.
 
-### Important Concept
-
-Outer loop = Rows
-
-Inner loop = Columns
-
-This concept is the foundation of pattern programming.
+**Important Concepts:** Nested loops, row-column traversal, pattern printing.
 
 ---
 
 # 16. Important Concepts and Formulas
 
-## A. Digit Manipulation
+## 16.1 Digit Manipulation
 
-| Operation          | Java                    |
-| ------------------ | ----------------------- |
-| Extract last digit | `n % 10`                |
-| Remove last digit  | `n / 10`                |
-| Reverse number     | `rev * 10 + digit`      |
-| Count digits       | Repeated division by 10 |
-| Check even         | `n % 2 == 0`            |
-| Check odd          | `n % 2 != 0`            |
+| Operation           | Java Expression    | Purpose                |
+| ------------------- | ------------------ | ---------------------- |
+| Extract last digit  | `n % 10`           | Get the final digit    |
+| Remove last digit   | `n / 10`           | Remove the final digit |
+| Reverse digit order | `rev * 10 + digit` | Build reversed number  |
+| Count digits        | Repeated `/ 10`    | Count number of digits |
 
-## B. Number Theory
+## 16.2 GCD and LCM
 
-| Concept                | Formula                    |
-| ---------------------- | -------------------------- |
-| GCD                    | Euclidean Algorithm        |
-| LCM                    | `(a / gcd(a,b)) * b`       |
-| Prime check            | Test divisors up to √N     |
-| Armstrong              | Sum of digit powers        |
-| Factorial zeroes       | `n/5 + n/25 + n/125 + ...` |
-| Sum of natural numbers | `n(n+1)/2`                 |
-| Sum of squares         | `n(n+1)(2n+1)/6`           |
-| Sum of cubes           | `[n(n+1)/2]²`              |
+```text
+GCD(a, b) = GCD(b, a % b)
 
-## C. Bit Manipulation
+LCM(a, b) = (a / GCD(a, b)) * b
+```
 
-| Operation | Meaning     |
-| --------- | ----------- | ---------- |
-| `&`       | Bitwise AND |
-| `         | `           | Bitwise OR |
-| `^`       | Bitwise XOR |
-| `~`       | Bitwise NOT |
-| `<<`      | Left shift  |
-| `>>`      | Right shift |
+## 16.3 Prime Number
 
-Power of two:
+A number greater than 1 is prime if it has no divisor other than 1 and itself.
+
+Optimization:
+
+```text
+Check divisors only up to √N
+```
+
+## 16.4 Sieve of Eratosthenes
+
+Used to find all prime numbers up to N efficiently.
+
+```text
+Time Complexity: O(N log log N)
+Space Complexity: O(N)
+```
+
+## 16.5 Bit Manipulation
+
+For checking whether a positive number is a power of two:
 
 ```java
 n > 0 && (n & (n - 1)) == 0
 ```
 
-## D. Recursion
+## 16.6 Binary Exponentiation
 
-Every recursive function should contain:
+Instead of multiplying the base N times, repeatedly square the base and divide the exponent by two.
 
 ```text
-1. Base Condition
-2. Recursive Function Call
-3. Progress Toward Base Condition
+Time Complexity: O(log N)
 ```
 
-Example:
+## 16.7 Factorial Trailing Zeroes
 
-```java
-static int factorial(int n) {
-    if (n == 0) {
-        return 1;
-    }
-
-    return n * factorial(n - 1);
-}
+```text
+Count = N/5 + N/25 + N/125 + ...
 ```
 
-## E. Loop Patterns
+## 16.8 Fibonacci
 
-| Pattern          | Loop Structure        |
-| ---------------- | --------------------- |
-| Single loop      | One loop              |
-| Square pattern   | Two nested loops      |
-| Triangle pattern | Two nested loops      |
-| Pyramid pattern  | Multiple nested loops |
+```text
+F(0) = 0
+F(1) = 1
+
+F(N) = F(N-1) + F(N-2)
+```
+
+## 16.9 Sum of Cubes
+
+```text
+1³ + 2³ + ... + N³
+
+= (N × (N + 1) / 2)²
+```
+
+## 16.10 Nested Loops
+
+For a solid square pattern:
+
+```text
+Outer Loop = Rows
+Inner Loop = Columns
+
+Total Operations = N × N
+```
 
 ---
 
-# 17. Practice Checklist
+## 16.11 Complexity Revision
 
-Mark a problem complete only after understanding the logic and independently implementing the solution.
+| Problem                    |   Time Complexity | Auxiliary Space |
+| -------------------------- | ----------------: | --------------: |
+| Count Digits               |          O(log N) |            O(1) |
+| Reverse Integer            |          O(log N) |            O(1) |
+| Palindrome Number          |          O(log N) |            O(1) |
+| LCM and GCD                | O(log(min(A, B))) |            O(1) |
+| Armstrong Numbers          |              O(D) |            O(1) |
+| Sum of All Divisors 1 to N |              O(N) |            O(1) |
+| Check Prime Number         |             O(√N) |            O(1) |
+| Sieve of Eratosthenes      |    O(N log log N) |            O(N) |
+| Power of Two               |              O(1) |            O(1) |
+| Pow(x, n)                  |      O(log \|n\|) |            O(1) |
+| Factorial Trailing Zeroes  |         O(log₅ N) |            O(1) |
+| Fibonacci Number           |              O(N) |            O(1) |
+| Sum of First N Terms       |              O(1) |            O(1) |
+| Fizz Buzz                  |              O(N) |     O(N) output |
+| Solid Square Pattern       |             O(N²) |            O(1) |
 
-## Morning 5:00 AM – Progress Tracker
+---
 
-- [ ] Q1. Count Digits
-- [ ] Q2. Reverse Integer
-- [ ] Q3. Palindrome Number
-- [ ] Q4. LCM and GCD
-- [ ] Q5. Armstrong Numbers
-- [ ] Q6. Sum of All Divisors 1 to N
-- [ ] Q7. Check Prime Number
-- [ ] Q8. Sieve of Eratosthenes
-- [ ] Q9. Power of Two
-- [ ] Q10. Pow(x, n)
-- [ ] Q11. Factorial Trailing Zeroes
-- [ ] Q12. Fibonacci Number
-- [ ] Q13. Sum of First N Terms
-- [ ] Q14. Fizz Buzz
-- [ ] Q15. Star Pattern Loops
+# 17. Day 1 Completion Checklist
 
-## Self-Assessment
+Complete a problem only after understanding the logic and being able to write the code independently.
 
-After completing each question, ask yourself:
+- [ ] Q1 – Count Digits
+- [ ] Q2 – Reverse Integer
+- [ ] Q3 – Palindrome Number
+- [ ] Q4 – LCM and GCD
+- [ ] Q5 – Armstrong Numbers
+- [ ] Q6 – Sum of All Divisors 1 to N
+- [ ] Q7 – Check Prime Number
+- [ ] Q8 – Sieve of Eratosthenes
+- [ ] Q9 – Power of Two
+- [ ] Q10 – Pow(x, n)
+- [ ] Q11 – Factorial Trailing Zeroes
+- [ ] Q12 – Fibonacci Number
+- [ ] Q13 – Sum of First N Terms
+- [ ] Q14 – Fizz Buzz
+- [ ] Q15 – Solid Square Pattern
 
-1. Can I explain the problem without looking at the solution?
-2. Can I write the Java code independently?
-3. Do I understand why this approach works?
-4. Can I calculate its time and space complexity?
-5. Have I tested edge cases?
-6. Can I solve a similar problem using the same concept?
+### Self-Assessment
+
+- [ ] I understand modulo and integer division.
+- [ ] I can extract and reverse digits.
+- [ ] I can identify palindrome and Armstrong numbers.
+- [ ] I can calculate GCD using the Euclidean Algorithm.
+- [ ] I understand the relationship between LCM and GCD.
+- [ ] I can identify prime numbers efficiently.
+- [ ] I understand how the Sieve of Eratosthenes works.
+- [ ] I understand bitwise AND.
+- [ ] I can implement Binary Exponentiation.
+- [ ] I understand why factorial trailing zeroes depend on factors of 5.
+- [ ] I can generate Fibonacci numbers iteratively.
+- [ ] I can solve mathematical series using formulas.
+- [ ] I can write nested loops for pattern printing.
+- [ ] I can explain time and space complexity.
 
 ---
 
 # 18. Learning Resources
 
-### Java DSA – Kunal Kushwaha
+### Problem Practice
 
-**Complete Video Playlist:**
+| Platform      | Resource                                                 |
+| ------------- | -------------------------------------------------------- |
+| LeetCode      | [LeetCode Problem Set](https://leetcode.com/problemset/) |
+| GeeksforGeeks | [GFG Practice](https://www.geeksforgeeks.org/explore/)   |
+| Striver       | [takeUforward](https://takeuforward.org/)                |
 
-https://www.youtube.com/playlist?list=PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ
+### Java DSA Video Course
 
-### Problem-Solving Platforms
+**Kunal Kushwaha – Java DSA Playlist**
 
-- Striver A2Z: https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/
-- LeetCode: https://leetcode.com/
-- GeeksforGeeks: https://www.geeksforgeeks.org/
+[Watch the complete Java DSA playlist](https://www.youtube.com/playlist?list=PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ)
+
+### Recommended Study Method
+
+For every problem:
+
+1. Read and understand the problem.
+2. Try solving it without looking at the solution.
+3. Write the brute-force approach if possible.
+4. Understand the optimized approach.
+5. Write the Java code independently.
+6. Perform a dry run.
+7. Analyze time and space complexity.
+8. Revisit difficult questions during revision.
 
 ---
 
-# Final Learning Objective
+## Final Day 1 Objective
 
 By completing these 15 problems, you should understand:
 
-- Digit extraction and manipulation
-- Number reversal and palindrome checking
-- GCD and LCM
-- Armstrong numbers
-- Divisors and prime numbers
-- Sieve optimization
-- Bit manipulation
-- Binary exponentiation
-- Factorial properties
-- Fibonacci and recursion
-- Mathematical series
-- Conditional statements
-- Nested loops and pattern printing
+- Basic number manipulation.
+- Digit extraction and reversal.
+- Palindrome and Armstrong number logic.
+- GCD and LCM.
+- Divisors and prime numbers.
+- Sieve of Eratosthenes.
+- Bit manipulation.
+- Binary Exponentiation.
+- Factorial properties.
+- Fibonacci sequence.
+- Mathematical series.
+- Conditional statements and nested loops.
 
-**Golden Rule:**
+**Day 1 Complete = 15 problems understood, coded, dry-run, and complexity analyzed.**
 
-Don't measure your progress by how many solutions you copy. Measure it by how many problems you can solve independently.
-
-**Understand → Implement → Dry Run → Optimize → Practice Again.**
+**Remember:** Focus on understanding the logic behind each problem. Do not memorize code without understanding why it works.
